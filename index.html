@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Malayalam Reel Hook Generator — Free</title>
+<meta name="description" content="Free Malayalam/Manglish Instagram Reel hook, caption, hashtag and pinned-comment generator. No signup.">
+<style>
+  body{font-family:system-ui,sans-serif;margin:0;background:#0f1220;color:#f2f4ff}
+  main{max-width:640px;margin:0 auto;padding:24px 16px 48px}
+  h1{font-size:28px;margin:8px 0 4px}
+  .sub{color:#aab3d6;margin:0 0 20px}
+  label{display:block;margin:14px 0 6px;font-weight:600}
+  select,input{width:100%;box-sizing:border-box;padding:12px;border-radius:10px;border:1px solid #333a5e;background:#171b31;color:#f2f4ff;font-size:16px}
+  button{cursor:pointer;border:0;border-radius:10px;padding:12px 18px;font-size:16px;font-weight:700}
+  #go{width:100%;margin-top:18px;background:#ffcf3f;color:#171200}
+  .card{background:#171b31;border:1px solid #2a3054;border-radius:14px;padding:16px;margin-top:16px}
+  .card h2{font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:#ffcf3f;margin:0 0 10px}
+  .hook{padding:10px 0;border-bottom:1px solid #2a3054}
+  .hook:last-child{border-bottom:0}
+  .copy{float:right;background:#232947;color:#f2f4ff;padding:6px 12px;font-size:13px}
+  footer{color:#7c86b3;font-size:13px;margin-top:28px;text-align:center}
+</style>
+</head>
+<body>
+<main>
+  <h1>🎬 Malayalam Reel Hook Generator</h1>
+  <p class="sub">Free aanu, signup venda. Category select cheyyu, topic type cheyyu, hook + caption + hashtags ready!</p>
+
+  <label for="cat">Category</label>
+  <select id="cat"></select>
+
+  <label for="topic">Topic (ningalude vishayam)</label>
+  <input id="topic" placeholder="e.g. bus stop-ile aparichithan">
+
+  <button id="go">Hook undakku ✨</button>
+  <div id="out"></div>
+
+  <footer>Open source (MIT) · Templates original aanu · Share cheyyu creator friends-inu 🤝</footer>
+</main>
+<script>
+const DATA = {"comedy": {"label": "Comedy", "hooks": ["{topic} kandappol amma paranja oru vaakku…", "Njan {topic} cheyyan poyappol sambhavichathu kandaa chirikkum!", "{topic} — Kerala style-il oru cheriya pizhavu", "Aarum parayilla, pakshe {topic} ellarkkum sambhavikkum", "{topic} cheyyumbol ulla 3 tharam aalkkaar", "Ente friend {topic} cheythu, pinne nadannathu…", "{topic} vs njangalude veedu — aaru jayikkum?", "Ithu {topic} alla, oru cheriya yudham aanu"], "captions": ["{topic} — ningalkkum ingane sambhavichittundo? Comment cheyyu 😂", "Chiri nirthaan pattiyilla! {topic} full video kandu nokku", "Tag cheyyu aa friend-ine, {topic} cheyyumbol ingane thanne aanu"], "hashtags": ["#malayalamcomedy", "#keralacomedy", "#manglish", "#malayalamreels", "#keralagram", "#comedyreels"], "pinned": ["Ningalkkum ingane sambhavichittundo? Yes/No comment cheyyu 👇", "Ettavum chiricha part ethaanu? Timestamp parayu 😂"]}, "story": {"label": "Story / Cliffhanger", "hooks": ["{topic} — avasanam sambhavichathu aarum pratheekshichilla", "Aa rathri {topic} kandappol ente kai virachu…", "{topic}: Part 1 — sathyam ariyumbol ningal njettum", "Oru pazhaya {topic}, athil olinjirunna rahasyam", "{topic} thudangiyathu oru cheriya karyathil ninnanu", "Avan paranjathu kelkkan aarum thayyarayilla… {topic}", "{topic} — ithinte avasanam njan parayilla, ningal kandu nokku", "10 varsham kazhinju {topic} veendum vannappol…"], "captions": ["{topic} — Part 2 venamenkil follow cheyyu, nale varum 👀", "Avasanam enthaakum ennu ningal guess cheyyu, comment-il parayu", "Ee kadha sathyam aano ennu thonnunnundo? Ningalude abhiprayam parayu"], "hashtags": ["#malayalamstory", "#kadha", "#cliffhanger", "#malayalamreels", "#storyreels", "#kerala"], "pinned": ["Part 2-il enthu sambhavikkum ennu guess cheyyu 👇 Correct guess-inu shoutout!", "Part 2 venam enkil 'PART 2' ennu comment cheyyu"]}, "tech": {"label": "Tech / AI", "hooks": ["{topic} — free aayi cheyyan ulla vazhi aarkkum ariyilla", "Phone-il {topic} cheyyan 30 second mathi", "{topic} use cheyyunnavar ee mistake cheyyaruthu", "Njan {topic} test cheythu, result kandu njetti", "{topic}: aarum parayatha 3 settings", "₹0 chilavil {topic} — sathyam aano?", "{topic} padikkaan degree venda, ithu mathi", "2026-il {topic} ariyathavar pinnil aakum"], "captions": ["{topic} full steps caption-il undu, save cheythu vekku 📌", "Try cheythittu work aayo ennu comment cheyyu", "Daily tech tips-inu follow cheyyu — {topic} pole ullathu iniyum varum"], "hashtags": ["#malayalamtech", "#techtips", "#ai", "#malayalamreels", "#keralatech", "#freetools"], "pinned": ["Link/step venamenkil 'LINK' ennu comment cheyyu 👇", "Work aayo? Ningalude phone model comment cheyyu"]}, "money": {"label": "Money / Finance", "hooks": ["{topic} — masam cheriya thuka, valiya labham", "Aarum parayilla: {topic} cheyyumbol ulla sathyam", "{topic} thudangum munpu ee 3 karyangal ariyuka", "Njan {topic} cheythu padicha valiya paadam", "{topic}: thudakkakkar cheyyunna ettavum valiya thettu", "Salary vannal aadyam {topic} cheyyuka", "{topic} — bank-il pokathe ariyenda karyangal", "Cheriya vayassil {topic} thudangiyaal…"], "captions": ["{topic} — save cheythu vekku, pinneedu upakarikkum 💰", "Ningal {topic} cheyyunnundo? Comment-il parayu", "Money tips Malayalam-il venamenkil follow cheyyu"], "hashtags": ["#malayalamfinance", "#moneytips", "#kerala", "#savings", "#malayalamreels", "#personalfinance"], "pinned": ["Ningalude monthly saving ethra aanu? Range comment cheyyu 👇", "Next video ethu topic venam? Parayu"]}, "job": {"label": "Job / Career", "hooks": ["{topic} — apply cheyyum munpu ithu ariyuka", "Agent parayilla, pakshe {topic}-inu ithu venam", "{topic}: ente anubhavam, sathyam mathram", "CV-il {topic} ezhuthumbol ee thettu cheyyaruthu", "{topic} kittan ulla real vazhi, shortcut alla", "Interview-il {topic} chodichaal ingane parayu", "{topic} — aarum parayatha cheriya karyangal", "Thudakkam muthal {topic} vare, ente yathra"], "captions": ["{topic} — job thedunna friend-inu share cheyyu 🤝", "Ningalude doubt comment cheyyu, reply tharaam", "Daily job updates-inu follow cheyyu"], "hashtags": ["#keralajobs", "#jobtips", "#malayalam", "#career", "#gulfjobs", "#jobseekers"], "pinned": ["Ningal ethu job aanu thedunnathu? Comment cheyyu 👇", "CV review venamenkil 'CV' ennu comment cheyyu"]}, "motivation": {"label": "Motivation", "hooks": ["{topic} — aarum koode illathappol aanu valarunnathu", "Nee {topic} nirthiyaal, aaru jayikkum?", "{topic}: cheriya thudakkam, valiya avasanam", "Tholvi vannappol njan {topic} padichu", "{topic} cheyyan perfect time kaathirikkanda", "Ninte {topic}, ninte speed-il mathi", "Aalkkaar chirikkum, pakshe {topic} nirtharuthu", "Oru divasam {topic} ninne rakshikkum"], "captions": ["{topic} — innu thudangu, nale alla 🔥 Save cheyyu", "Ithu kelkkenda friend-inu share cheyyu", "Daily motivation Malayalam-il, follow cheyyu"], "hashtags": ["#malayalammotivation", "#motivation", "#kerala", "#success", "#malayalamreels", "#mindset"], "pinned": ["Ningalude goal enthaanu? Comment cheyyu, namukku support cheyyaam 👇", "Innu thudangum enkil 'START' ennu comment cheyyu"]}};
+const DEFAULTS = {"comedy": "ente friend-inte kalyanam", "story": "bus stop-ile aparichithan", "tech": "AI video undakkunnathu", "money": "monthly saving", "job": "Europe job", "motivation": "ente swapnam"};
+const catSel = document.getElementById('cat');
+Object.keys(DATA).forEach(k => {
+  const o = document.createElement('option');
+  o.value = k; o.textContent = DATA[k].label; catSel.appendChild(o);
+});
+catSel.value = 'story';
+function pick(a){ return a[Math.floor(Math.random()*a.length)]; }
+function shuffle(a){ a=[...a]; for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
+function fill(t, topic){ return t.split('{topic}').join(topic); }
+function esc(s){ const d=document.createElement('div'); d.textContent=s; return d.innerHTML; }
+function card(title, bodyHtml, copyText){
+  return `<section class="card"><button class="copy" data-copy="${esc(copyText)}">Copy</button><h2>${title}</h2>${bodyHtml}</section>`;
+}
+function generate(){
+  const cat = catSel.value;
+  const topic = document.getElementById('topic').value.trim() || DEFAULTS[cat];
+  const d = DATA[cat];
+  const hooks = shuffle(d.hooks).slice(0,5).map(t=>fill(t,topic));
+  const caption = fill(pick(d.captions), topic);
+  const tags = shuffle(d.hashtags).join(' ');
+  const pinned = pick(d.pinned);
+  document.getElementById('out').innerHTML =
+    card('Hooks — first 3 seconds', hooks.map(h=>`<div class="hook">${esc(h)}</div>`).join(''), hooks.join('\n')) +
+    card('Caption', `<div>${esc(caption)}</div>`, caption) +
+    card('Hashtags', `<div>${esc(tags)}</div>`, tags) +
+    card('Pinned comment', `<div>${esc(pinned)}</div>`, pinned);
+  document.querySelectorAll('.copy').forEach(b=>{
+    b.onclick=()=>{ navigator.clipboard.writeText(b.dataset.copy); b.textContent='Copied ✓'; setTimeout(()=>b.textContent='Copy',1200); };
+  });
+}
+document.getElementById('go').onclick = generate;
+generate();
+</script>
+</body>
+</html>
